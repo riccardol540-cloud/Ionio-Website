@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from 'react'
 
 import logoWhite from '../../assets/62064c9c4faea5a3f654cac7d56ef39e785841fd.svg'
 import logoRed from '../../assets/317f7a23593b8dc73ce4b6d4a35e9ac2af6c6d36.svg'
+import { useCart } from '../../context/CartContext'
 
 type HeaderProps = {
   variant?: 'overlay' | 'solid'
@@ -12,6 +13,7 @@ export default function Header({ variant = 'overlay' }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [visible, setVisible] = useState(true)
   const lastScrollY = useRef(0)
+  const { count, openCart } = useCart()
 
   useEffect(() => {
     const onScroll = () => {
@@ -54,14 +56,15 @@ export default function Header({ variant = 'overlay' }: HeaderProps) {
           />
         </Link>
         <div className="flex items-center gap-6">
-          <Link
-            to="/product"
-            className={`font-batang text-[16px] leading-5 no-underline transition-colors ${
+          <button
+            onClick={openCart}
+            className={`font-batang text-[16px] leading-5 border-none bg-transparent cursor-pointer transition-colors ${
               showDark ? 'text-primary-red' : 'text-white'
             }`}
+            aria-label={`Open basket, ${count} item${count === 1 ? '' : 's'}`}
           >
-            Basket (1)
-          </Link>
+            Basket ({count})
+          </button>
           <button
             className={`font-batang text-[16px] leading-5 border-none bg-transparent cursor-pointer transition-colors ${
               showDark ? 'text-primary-red' : 'text-white'
@@ -102,14 +105,15 @@ export default function Header({ variant = 'overlay' }: HeaderProps) {
         </Link>
 
         <div className="flex items-center gap-16">
-          <Link
-            to="/product"
-            className={`font-baskerville text-[16px] no-underline transition-colors ${
+          <button
+            onClick={openCart}
+            className={`font-baskerville text-[16px] border-none bg-transparent cursor-pointer transition-colors ${
               showDark ? 'text-primary-black' : 'text-white'
             }`}
+            aria-label={`Open basket, ${count} item${count === 1 ? '' : 's'}`}
           >
-            Basket (0)
-          </Link>
+            Basket ({count})
+          </button>
         </div>
       </nav>
     </header>

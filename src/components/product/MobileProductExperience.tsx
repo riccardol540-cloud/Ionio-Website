@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Header from '../layout/Header'
 import Footer from '../layout/Footer'
 import ProductCard from './ProductCard'
-import { redirectToCheckout } from '../../lib/stripe'
+import { useCart } from '../../context/CartContext'
 
 import bottle from '../../assets/7bc94a4fc8a01a0f67d6d526dddbda2b17cb7ed3.png'
 import bread from '../../assets/11c84b80743ac29ad9703542f7e7cdb288b53867.png'
@@ -75,6 +75,7 @@ function AnimatedExperience() {
   const upChevronRef = useRef<HTMLDivElement>(null)
   const downChevronRef = useRef<HTMLDivElement>(null)
 
+  const { addItem, openCart } = useCart()
   const [quantity, setQuantity] = useState(1)
   const [allergensOpen, setAllergensOpen] = useState(false)
   const [deliveryOpen, setDeliveryOpen] = useState(false)
@@ -308,7 +309,10 @@ function AnimatedExperience() {
           <div data-card-body className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
               <button
-                onClick={() => redirectToCheckout(quantity)}
+                onClick={() => {
+                  addItem(quantity)
+                  openCart()
+                }}
                 className="w-full cursor-pointer rounded-[4px] border-none bg-primary-red px-4 py-2.5 font-albert text-[18px] text-primary-bg transition-transform duration-150 ease-[var(--ease-snappy)] active:scale-[0.98]"
               >
                 Add to basket

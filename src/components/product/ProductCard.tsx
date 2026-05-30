@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
-import { redirectToCheckout } from '../../lib/stripe'
+import { useCart } from '../../context/CartContext'
 import wordmarkRed from '../../assets/361890e948904ce3b548cb6a1f7efefa49925325.svg'
 
 export default function ProductCard() {
   const cardRef = useRef<HTMLDivElement>(null)
+  const { addItem, openCart } = useCart()
   const [quantity, setQuantity] = useState(1)
   const [allergensOpen, setAllergensOpen] = useState(true)
   const [deliveryOpen, setDeliveryOpen] = useState(false)
@@ -58,7 +59,8 @@ export default function ProductCard() {
   }, [])
 
   const handleAddToCart = () => {
-    redirectToCheckout(quantity)
+    addItem(quantity)
+    openCart()
   }
 
   return (
