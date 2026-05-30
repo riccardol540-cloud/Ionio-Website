@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Link } from 'react-router-dom'
 
 import bottleImg from '../../assets/c045bd8fd6563abcba40616cfe7066ca91b6c73f.png'
 
@@ -85,12 +86,12 @@ export default function OliveOilSection() {
             100% italian product
           </p>
         </div>
-        <a
-          href="/product"
+        <Link
+          to="/product"
           className="inline-flex w-full items-center justify-center rounded bg-primary-red px-5 py-2.5 font-albert text-[16px] font-medium uppercase tracking-[1.6px] text-primary-bg no-underline md:w-fit md:text-sm md:tracking-[1.5px]"
         >
           shop now
-        </a>
+        </Link>
       </div>
     </section>
   )

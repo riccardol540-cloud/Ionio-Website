@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:single": "npm run build && node scripts/build-single-html.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:single-html": "node --test test/single-html.test.mjs"
   },
   "dependencies": {
     "@stripe/stripe-js": "^9.6.0",

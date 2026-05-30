@@ -56,15 +56,15 @@ export default function Header({ variant = 'overlay' }: HeaderProps) {
         <div className="flex items-center gap-6">
           <Link
             to="/product"
-            className={`font-baskerville text-[16px] no-underline transition-colors ${
-              showDark ? 'text-primary-black' : 'text-white'
+            className={`font-batang text-[16px] leading-5 no-underline transition-colors ${
+              showDark ? 'text-primary-red' : 'text-white'
             }`}
           >
-            Basket (0)
+            Basket (1)
           </Link>
           <button
-            className={`font-baskerville text-[16px] border-none bg-transparent cursor-pointer transition-colors ${
-              showDark ? 'text-primary-black' : 'text-white'
+            className={`font-batang text-[16px] leading-5 border-none bg-transparent cursor-pointer transition-colors ${
+              showDark ? 'text-primary-red' : 'text-white'
             }`}
           >
             Menu
@@ -73,7 +73,7 @@ export default function Header({ variant = 'overlay' }: HeaderProps) {
       </nav>
 
       {/* Desktop nav */}
-      <nav className="relative hidden w-full items-center justify-between px-12 py-[16px] md:flex md:px-[89px]" style={{ minHeight: '93px' }}>
+      <nav className="relative hidden w-full items-center justify-between px-6 py-[16px] md:flex" style={{ minHeight: '101px' }}>
         <div className="flex items-center gap-16">
           <Link
             to="/"

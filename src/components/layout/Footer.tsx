@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Link } from 'react-router-dom'
 
 import logoSmall from '../../assets/361890e948904ce3b548cb6a1f7efefa49925325.svg'
 
@@ -44,37 +45,37 @@ export default function Footer() {
         <div className="flex flex-col gap-6 md:hidden">
           <div className="flex gap-8">
             <div className="flex flex-col gap-3">
-              <p className="font-beth-ellen text-xs lowercase tracking-[2.4px] text-primary-red">
+              <p className="font-beth-ellen text-[10px] lowercase tracking-[2.4px] text-primary-red">
                 explore
               </p>
-              <a href="/product" className="font-baskerville text-sm text-primary-black no-underline">
+              <Link to="/product" className="font-baskerville text-[12px] text-primary-black no-underline">
                 Our oil
-              </a>
+              </Link>
             </div>
 
             <div className="flex flex-col gap-3">
-              <p className="font-beth-ellen text-xs lowercase tracking-[2.4px] text-primary-red">
+              <p className="font-beth-ellen text-[10px] lowercase tracking-[2.4px] text-primary-red">
                 contact
               </p>
-              <p className="font-baskerville text-sm text-primary-black">
+              <p className="font-baskerville text-[12px] text-primary-black">
                 info@ionio-oil.com
               </p>
-              <a href="#" className="font-baskerville text-sm text-primary-black no-underline">
+              <a href="#" className="font-baskerville text-[12px] text-primary-black no-underline">
                 Instagram
               </a>
             </div>
 
             <div className="flex flex-col gap-3">
-              <p className="font-beth-ellen text-xs lowercase tracking-[2.4px] text-primary-red">
+              <p className="font-beth-ellen text-[10px] lowercase tracking-[2.4px] text-primary-red">
                 support
               </p>
-              <p className="font-baskerville text-sm text-primary-black">
+              <p className="font-baskerville text-[12px] text-primary-black">
                 Terms &amp; Conditions
               </p>
-              <p className="font-baskerville text-sm text-primary-black">
+              <p className="font-baskerville text-[12px] text-primary-black">
                 Privacy Policy
               </p>
-              <p className="font-baskerville text-sm text-primary-black">
+              <p className="font-baskerville text-[12px] text-primary-black">
                 Shipping &amp; Returns
               </p>
             </div>
@@ -95,9 +96,9 @@ export default function Footer() {
             <p className="font-beth-ellen text-xs lowercase tracking-[2.4px] text-primary-red">
               explore
             </p>
-            <a href="/product" className="font-baskerville text-base text-primary-black no-underline">
+            <Link to="/product" className="font-baskerville text-base text-primary-black no-underline">
               Our oil
-            </a>
+            </Link>
           </div>
 
           <div className="flex flex-col gap-3">
