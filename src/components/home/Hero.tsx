@@ -108,8 +108,8 @@ export default function Hero() {
           ref={descRef}
           className="font-batang text-[20px] leading-normal opacity-0 md:max-w-[604px] md:text-2xl"
         >
-          Produzione di olio d&apos;oliva: un&apos;arte antica che richiede
-          passione e dedizione.
+          Authentic italian products, carefully selected and brought to
+          Copenhagen
         </p>
       </div>
 

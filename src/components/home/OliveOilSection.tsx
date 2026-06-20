@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link } from 'react-router-dom'
 
-import bottleImg from '../../assets/c045bd8fd6563abcba40616cfe7066ca91b6c73f.png'
+import bottleImg from '../../assets/olive-oil-bottle.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -19,6 +19,8 @@ export default function OliveOilSection() {
     if (!section || !text || !card) return
 
     const ctx = gsap.context(() => {
+      // Text + card reveal together (single shared scrub) so they no longer
+      // drift at mismatched speeds.
       gsap.fromTo(
         text,
         { opacity: 0, x: -60 },
@@ -28,8 +30,8 @@ export default function OliveOilSection() {
           ease: 'power3.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 60%',
-            end: 'top 30%',
+            start: 'top 80%',
+            end: 'top 40%',
             scrub: 1,
           },
         }
@@ -37,17 +39,17 @@ export default function OliveOilSection() {
 
       gsap.fromTo(
         card,
-        { opacity: 0, y: 80, rotation: 3 },
+        { opacity: 0, y: 60, rotation: 2 },
         {
           opacity: 1,
-          y: -30,
+          y: 0,
           rotation: 1,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 70%',
-            end: 'bottom 80%',
-            scrub: 2,
+            start: 'top 80%',
+            end: 'top 40%',
+            scrub: 1,
           },
         }
       )
@@ -59,7 +61,7 @@ export default function OliveOilSection() {
   return (
     <section
       ref={sectionRef}
-      className="mt-[100vh] mb-[60px] flex flex-col items-center gap-6 bg-primary-bg px-6 py-6 md:mb-[120px] md:min-h-[700px] md:flex-row md:justify-center md:gap-[48px] md:px-12 md:py-16 lg:min-h-[1083px]"
+      className="mb-[60px] flex flex-col items-center gap-6 bg-primary-bg px-6 py-16 md:mb-[120px] md:min-h-[700px] md:flex-row md:justify-center md:gap-[48px] md:px-12 md:py-24"
     >
       {/* Mobile: bottle on top */}
       <div
@@ -69,7 +71,7 @@ export default function OliveOilSection() {
         <img
           src={bottleImg}
           alt="Ionio olive oil bottle"
-          className="absolute left-1/2 top-1/2 h-[80%] w-auto -translate-x-1/2 -translate-y-1/2 object-contain"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       </div>
 
@@ -82,8 +84,8 @@ export default function OliveOilSection() {
           <p className="font-albert text-justify text-[16px] font-light leading-[30px] text-primary-black md:text-left md:text-[22px]">
             Our extra virgin olive oil is cold-pressed from organically grown
             olives cultivated on hillside groves overlooking the Ionian Sea. The
-            estate has been producing olive oil since the seventeenth century.
-            100% italian product
+            estate has been producing olive oil since the 18th century. A truly
+            Italian product.
           </p>
         </div>
         <Link

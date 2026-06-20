@@ -10,7 +10,10 @@ export default function HomePage() {
       <Hero />
       <StorySection />
       <OliveOilSection />
-      <QuoteBanner text="From Calabrian groves to your table" />
+      {/* Quote banner — desktop only (cramped on mobile, so it's dropped there) */}
+      <div className="hidden md:block">
+        <QuoteBanner text="From Calabrian groves to your table" />
+      </div>
       <Footer />
     </div>
   )

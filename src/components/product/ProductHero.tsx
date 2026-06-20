@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Header from '../layout/Header'
 import ProductCard from './ProductCard'
 
@@ -54,11 +54,16 @@ function RailPanel({ indices, transform, animate, onTransitionEnd }: RailPanelPr
 }
 
 export default function ProductHero() {
+  /* desktop two-rail carousel state */
   const [activeImage, setActiveImage] = useState(0)
   const [pendingImage, setPendingImage] = useState<number | null>(null)
   const [direction, setDirection] = useState<Direction>('next')
   const [isSliding, setIsSliding] = useState(false)
   const [hasStartedSlide, setHasStartedSlide] = useState(false)
+
+  /* mobile swipeable carousel state */
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [activeMobile, setActiveMobile] = useState(0)
 
   useEffect(() => {
     if (!isSliding) return
@@ -85,6 +90,19 @@ export default function ProductHero() {
     setHasStartedSlide(false)
   }
 
+  const onTrackScroll = () => {
+    const el = trackRef.current
+    if (!el) return
+    const idx = Math.round(el.scrollLeft / el.clientWidth)
+    setActiveMobile((prev) => (prev === idx ? prev : idx))
+  }
+
+  const scrollToIndex = (i: number) => {
+    const el = trackRef.current
+    if (!el) return
+    el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' })
+  }
+
   const nextImage = (activeImage + 1) % carouselImages.length
   const visiblePending = pendingImage ?? activeImage
   const leftIndices = isSliding && direction === 'previous'
@@ -104,12 +122,13 @@ export default function ProductHero() {
       : `translate3d(${hasStartedSlide ? '0%' : '-50%'}, 0, 0)`
 
   return (
-    <section className="relative flex h-dvh min-h-[640px] flex-col overflow-hidden bg-primary-bg">
+    <section className="relative overflow-hidden bg-primary-bg">
       <Header variant="solid" />
 
-      <div className="flex min-h-0 flex-1 flex-col px-4 pb-6 pt-[86px] md:px-6 md:pb-[15px] md:pt-[117px]">
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 md:grid-cols-[756fr_620fr] md:gap-4">
-          <div className="relative min-h-[260px] overflow-hidden rounded">
+      {/* Desktop: two-rail carousel with prev/next + product card overlay */}
+      <div className="hidden h-dvh min-h-[640px] flex-col px-6 pb-[15px] pt-[117px] md:flex">
+        <div className="grid min-h-0 flex-1 grid-cols-[756fr_620fr] gap-4">
+          <div className="relative min-h-0 overflow-hidden rounded">
             <RailPanel
               indices={leftIndices}
               transform={railTransform}
@@ -151,7 +170,7 @@ export default function ProductHero() {
             </div>
           </div>
 
-          <div className="relative hidden min-h-0 overflow-hidden rounded md:block">
+          <div className="relative min-h-0 overflow-hidden rounded">
             <RailPanel
               indices={rightIndices}
               transform={railTransform}
@@ -162,6 +181,45 @@ export default function ProductHero() {
             <div className="absolute bottom-4 right-4 w-[399px] origin-bottom-right max-[900px]:scale-[0.78] [@media(max-height:680px)]:scale-[0.78] [@media(max-height:760px)]:scale-90">
               <ProductCard />
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile: swipeable single-image carousel with dots, card stacked below */}
+      <div className="px-4 pb-12 pt-[72px] md:hidden">
+        <div className="relative">
+          <div
+            ref={trackRef}
+            onScroll={onTrackScroll}
+            className="flex h-[420px] snap-x snap-mandatory overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {carouselImages.map((image) => (
+              <div key={image.src} className="h-full w-full shrink-0 snap-center">
+                <img src={image.src} alt={image.alt} className="h-full w-full rounded object-cover" />
+              </div>
+            ))}
+          </div>
+
+          {/* navigation dots — lifted above the card overlap so they stay visible */}
+          <div className="absolute bottom-10 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/25 px-3 py-2 backdrop-blur-sm">
+            {carouselImages.map((image, i) => (
+              <button
+                key={image.src}
+                type="button"
+                onClick={() => scrollToIndex(i)}
+                aria-label={`Show image ${i + 1} of ${carouselImages.length}`}
+                aria-current={i === activeMobile}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === activeMobile ? 'w-5 bg-primary-bg' : 'w-2 bg-primary-bg/50'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="relative z-10 -mt-6">
+          <div className="mx-auto max-w-[420px]">
+            <ProductCard />
           </div>
         </div>
       </div>

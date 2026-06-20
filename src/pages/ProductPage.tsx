@@ -1,30 +1,28 @@
 import Footer from '../components/layout/Footer'
 import ProductHero from '../components/product/ProductHero'
-import MoltoFiko from '../components/product/MoltoFiko'
-import MobileProductExperience from '../components/product/MobileProductExperience'
+import QualityBanner from '../components/product/QualityBanner'
+import ProductStory from '../components/product/ProductStory'
 import QuoteBanner from '../components/home/QuoteBanner'
 
 export default function ProductPage() {
   return (
     <div className="bg-primary-bg min-h-dvh">
-      {/* Mobile: scroll-driven card morph + stepped text + footer (self-contained) */}
-      <div className="md:hidden">
-        <MobileProductExperience />
-      </div>
+      {/* Carousel hero (responsive: desktop two-rail, mobile swipeable) */}
+      <ProductHero />
 
-      {/* Desktop: carousel hero + pinned text animation + quote + footer */}
+      {/* Quality strip */}
+      <section className="px-5 py-16 md:py-24">
+        <QualityBanner />
+      </section>
+
+      {/* Shared snap-step story (same on mobile + desktop) */}
+      <ProductStory />
+
+      {/* Quote banner — desktop only (cramped on mobile, so it's dropped there) */}
       <div className="hidden md:block">
-        <ProductHero />
-        <div className="md:pt-36 lg:pt-44">
-          <MoltoFiko />
-        </div>
-        <div className="md:pt-40 lg:pt-48">
-          <QuoteBanner text="Cold-pressed immediately after harvest to preserve aromas and nutrients." />
-        </div>
-        <div className="md:pt-24">
-          <Footer />
-        </div>
+        <QuoteBanner text="Cold-pressed immediately after harvest to preserve aromas and nutrients." />
       </div>
+      <Footer />
     </div>
   )
 }
